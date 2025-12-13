@@ -38,7 +38,7 @@ def generate_pdf_all_orders(rows):
         pdf.cell(200, 10, f"Bhel: {r[2]}", ln=True)
         pdf.cell(200, 10, f"Sev Puri: {r[3]}", ln=True)
         pdf.cell(200, 10, f"Pani Puri: {r[4]}", ln=True)
-        pdf.cell(200, 10, f"Dahi Batata Puri: {r[5]}", ln=True)
+        pdf.cell(200, 10, f"DB Puri: {r[5]}", ln=True)
         pdf.ln(5)
 
     filename = "All_Orders_Report.pdf"
@@ -89,4 +89,4 @@ if st.button("Generate PDF for All Orders"):
         st.success(f"PDF generated for all orders!")
         st.markdown(get_pdf_download_link(pdf_file), unsafe_allow_html=True)
     else:
-        st.warning("No orders found to generate PDF.") i want total of quantity in pdf file and also in this like  
+        st.warning("No orders found to generate PDF.")
