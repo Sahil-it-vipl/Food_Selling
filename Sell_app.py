@@ -41,6 +41,22 @@ def generate_pdf_all_orders(rows):
         pdf.cell(200, 10, f"DB Puri: {r[5]}", ln=True)
         pdf.ln(5)
 
+    # -------- TOTAL SUMMARY --------
+    pdf.ln(8)
+    pdf.set_font("Helvetica", "B", 14)
+    pdf.cell(200, 10, "TOTAL QUANTITY SUMMARY", ln=True)
+
+    pdf.set_font("Helvetica", "", 12)
+    pdf.cell(200, 8, f"Total Sandwich: {total_sandwich}", ln=True)
+    pdf.cell(200, 8, f"Total Bhel: {total_bhel}", ln=True)
+    pdf.cell(200, 8, f"Total Sev Puri: {total_sev_puri}", ln=True)
+    pdf.cell(200, 8, f"Total Pani Puri: {total_pani_puri}", ln=True)
+    pdf.cell(200, 8, f"Total DB Puri: {total_db_puri}", ln=True)
+
+    pdf.ln(5)
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.cell(200, 10, f"TOTAL DISHES SOLD (ALL ITEMS): {grand_total}", ln=True)
+
     filename = "All_Orders_Report.pdf"
     pdf.output(filename)
     return filename
@@ -90,3 +106,4 @@ if st.button("Generate PDF for All Orders"):
         st.markdown(get_pdf_download_link(pdf_file), unsafe_allow_html=True)
     else:
         st.warning("No orders found to generate PDF.")
+
